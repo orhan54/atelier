@@ -316,44 +316,28 @@ button:hover {
   font-weight: 700;
 }
 
-/* Navigation responsive mobile */
-@media (max-width: 600px) {
-  .barre {
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 12px;
+@media screen and (max-width: 600px) {
+  header .barre {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
   }
 
-  .marque {
-    border-left: 0;
-    border-bottom: 3px solid var(--jaune);
-    padding: 0 0 6px;
-    font-size: 1.2rem;
-    text-align: center;
+  header .barre nav {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
   }
 
-  nav {
-    width: 100%;
-    flex: none;
-    justify-content: center;
-    flex-wrap: nowrap;
-    gap: 4px;
+  header .barre nav a {
+    flex: 0 0 auto !important;
   }
 
-  nav a {
-    padding: 8px 10px;
-    font-size: 0.9rem;
-    text-align: center;
-    white-space: nowrap;
-  }
-
-  .profil {
-    text-align: center;
-    font-size: 0.85rem;
-  }
-
-  .profil a {
-    margin-left: 8px;
+  header .barre .profil {
+    text-align: center !important;
+    width: 100% !important;
   }
 }
