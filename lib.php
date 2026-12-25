@@ -1,5 +1,12 @@
 <?php
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict']);
+session_set_cookie_params([
+  'lifetime' => 0,
+  'path' => '/',
+  'secure' => true,
+  'httponly' => true,
+  'samesite' => 'Lax'
+]);
+
 session_start();
 const POSTES = ['Châssis 1', 'Châssis 2', 'Poste 1', 'Poste 2', 'Poste 3', 'Poste 4', 'Poste 5', 'Poste 6', 'Poste 7'];
 const ROLES = ['ouvrier' => 'Ouvrier', 'be' => "Bureau d'études", 'chef' => 'Chef de ligne', 'directeur' => 'Directeur', 'admin' => 'Admin', 'attente' => 'En attente'];
@@ -90,16 +97,21 @@ function haut(string $titre): void
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title><?= e($titre) ?></title>
   <link rel="stylesheet" href="style.css">
+
   <body class="<?= $u ? '' : 'invite' ?>">
-  <?php if ($u): ?>
-    <header><div class="barre">
-      <span class="marque">Suivi atelier</span>
-      <nav><?php foreach ($menu as $lien => $nom): ?>
-        <a href="<?= $lien ?>" class="<?= $page === $lien ? 'actif' : '' ?>"><?= $nom ?></a>
-      <?php endforeach ?></nav>
-      <span class="profil"><?= e($u['login']) ?> · <?= ROLES[$u['role']] ?><a href="index.php?quitter=1">Déconnexion</a></span>
-    </div></header>
-  <?php endif ?>
-  <main>
-    <h1><?= e($titre) ?></h1>
-  <?php }
+    <?php if ($u): ?>
+      <header>
+        <div class="barre">
+          <span class="marque">Suivi atelier</span>
+          <nav><?php foreach ($menu as $lien => $nom): ?>
+              <a href="<?= $lien ?>" class="<?= $page === $lien ? 'actif' : '' ?>"><?= $nom ?></a>
+            <?php endforeach ?>
+          </nav>
+          <span class="profil"><?= e($u['login']) ?> · <?= ROLES[$u['role']] ?><a
+              href="index.php?quitter=1">Déconnexion</a></span>
+        </div>
+      </header>
+    <?php endif ?>
+    <main>
+      <h1><?= e($titre) ?></h1>
+    <?php }
