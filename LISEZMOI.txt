@@ -1,0 +1,9 @@
+Lancer (PHP 8.1+ avec pdo_sqlite) :  php -S localhost:8000 -t public
+Puis ouvrir http://localhost:8000
+Comptes (mot de passe demo123) : ouvrier, be, chef1, chef2, directeur, admin
+
+Démonstration
+1. chef1 : Châssis 1 ou Poste 1, saisir OF1001, créer la machine (électrique).
+2. ouvrier : Poste 1, OF1001, démarrer, signaler une pièce manquante, terminer.
+3. Poste 2 : l'alerte apparaît. Poste 3 : "Pièce montée, tâche validée".
+4. Poste 4 : plus d'alerte. L'historique est dans Suivi.
