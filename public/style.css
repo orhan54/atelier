@@ -316,28 +316,53 @@ button:hover {
   font-weight: 700;
 }
 
+
+/* Navigation responsive mobile */
 @media screen and (max-width: 600px) {
   header .barre {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 14px 8px;
+    gap: 8px;
+  }
+
+  header .marque {
+    border-left: 0;
+    border-bottom: 3px solid var(--jaune);
+    padding: 0 0 6px;
+    text-align: center;
+    font-size: 1.2rem;
   }
 
   header .barre nav {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: center !important;
-    width: 100% !important;
-    flex-wrap: wrap !important;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 2px;
+    flex: none;
   }
 
   header .barre nav a {
-    flex: 0 0 auto !important;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 2px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 0.78rem;
   }
 
   header .barre .profil {
-    text-align: center !important;
-    width: 100% !important;
+    width: 100%;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+
+  header .barre .profil a {
+    margin-left: 8px;
   }
 }
