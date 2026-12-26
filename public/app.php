@@ -5,7 +5,9 @@ $num = strtoupper(trim($_REQUEST['num'] ?? ''));
 if (isset($_REQUEST['poste']))
   $_SESSION['poste'] = max(0, min(8, (int) $_REQUEST['poste']));
 $p = $_SESSION['poste'] ?? 0;
-$m = $num ? q('SELECT * FROM machines WHERE num=?', [$num])->fetch() : null;
+$m = $num ? q("SELECT * FROM machines WHERE num IN (?, 'OF'||?) OR code=?", [$num, $num, $num])->fetch() : null;
+if ($m)
+  $num = $m['num'];
 $chef = in_array($u['role'], ['chef', 'admin']);
 $gammes = array_map(fn($f) => basename($f, '.pdf'), glob(__DIR__ . '/../data/docs/*.pdf'));
 if ($_POST && $num) {
@@ -50,18 +52,18 @@ haut('Poste de travail'); ?>
     <select name="poste"><?php foreach (POSTES as $i => $n): ?>
         <option value="<?= $i ?>" <?= $i === $p ? 'selected' : '' ?>><?= $n ?></option><?php endforeach ?>
     </select>
-    <input name="num" value="<?= e($num) ?>" placeholder="N° d'OF ou de machine" required><button>Ouvrir</button>
+    <input name="num" value="<?= e($num) ?>" placeholder="Code machine (ex. OF1006)" required><button>Ouvrir</button>
   </form>
 </section>
 <?php if (isset($_GET['cree'])): ?>
-  <section class="alerte">OF créé.</section><?php endif ?>
+  <section class="alerte">OF enregistré.</section><?php endif ?>
 <?php if (isset($_GET['existe'])): ?>
-  <section class="stop">Cet OF existe déjà, sa gamme n'a pas été modifiée.</section><?php endif ?>
+  <section class="stop">Ce code machine existe déjà, sa gamme n'a pas été modifiée.</section><?php endif ?>
 <?php if ($chef): ?>
   <section>
     <h2>Créer un OF</h2>
     <form method="post"><?= csrf() ?>
-      <input name="num" placeholder="N° d'OF" required>
+      <input name="num" placeholder="Code machine (ex. OF1006)" required>
       <select name="type" required>
         <option value="">Choisir la gamme (PDF)</option>
         <?php foreach ($gammes as $g): ?>
@@ -76,7 +78,7 @@ haut('Poste de travail'); ?>
   $manques = q('SELECT * FROM manques WHERE machine_id=? AND ok_date IS NULL', [$m['id']])->fetchAll();
   $pass = q('SELECT * FROM passages WHERE machine_id=? AND poste=? ORDER BY id DESC', [$m['id'], $p])->fetch();
   $cache = csrf() . '<input type="hidden" name="num" value="' . e($num) . '">'; ?>
-  <h2><?= e($num) ?>, <?= e($m['type']) ?>, <?= POSTES[$p] ?></h2>
+  <h2><?= e(titre_of($m)) ?><br> <?= e($m['type']) ?>, <?= POSTES[$p] ?></h2>
   <?php $enpause = $pass && !$pass['fin'] ? defaut_ouvert($pass['id']) : false;
   foreach (q('SELECT * FROM defauts WHERE machine_id=? AND fin IS NULL', [$m['id']]) as $d): ?>
     <section class="alerte stop">

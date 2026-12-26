@@ -315,53 +315,72 @@ button:hover {
   color: var(--bleu);
   font-weight: 700;
 }
-
-/* Navigation responsive mobile */
-@media screen and (max-width: 600px) {
-  header .barre {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding: 14px 8px;
-    gap: 8px;
+/* responsive : tablettes et téléphones */
+img,
+iframe {
+  max-width: 100%;
+}
+h1,
+h2,
+p,
+td {
+  overflow-wrap: anywhere;
+}
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  min-height: 48px;
+}
+input[type="checkbox"] {
+  min-height: 0;
+}
+@media (max-width: 800px) {
+  main {
+    padding: 14px 10px;
   }
-
-  header .marque {
-    border-left: 0;
-    border-bottom: 3px solid var(--jaune);
-    padding: 0 0 6px;
-    text-align: center;
-    font-size: 1.2rem;
+  section {
+    padding: 14px;
   }
-
-  header .barre nav {
-    display: flex;
-    flex-direction: row;
+  h1 {
+    font-size: 1.4rem;
+  }
+  .barre {
+    padding: 10px;
+  }
+  nav {
+    order: 3;
+    flex: 100%;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 2px;
-    flex: none;
+    overflow-x: auto;
   }
-
-  header .barre nav a {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 8px 2px;
-    text-align: center;
+  nav a {
     white-space: nowrap;
-    font-size: 0.78rem;
   }
-
-  header .barre .profil {
+  .profil {
+    margin-left: auto;
+  }
+  input,
+  select,
+  section form > button {
     width: 100%;
-    text-align: center;
-    font-size: 0.82rem;
+    margin-right: 0;
   }
-
-  header .barre .profil a {
-    margin-left: 8px;
+  input[type="checkbox"] {
+    width: 20px;
+  }
+  table {
+    font-size: 0.9rem;
+    min-width: 560px;
+  }
+  [data-panneau] {
+    overflow-x: auto;
+  }
+  .onglets button {
+    flex: 100%;
+  }
+  iframe {
+    height: 65vh;
   }
 }
